@@ -28,7 +28,7 @@ const documentLinks = [
   { path: 'cookies', title: 'Cookie' },
 ]
 
-const operatorContactNotice = 'Для связи откройте страницу контактов. Форма подготовит письмо в почтовом приложении; адрес получателя задаётся владельцем сайта в настройке VITE_CONTACT_EMAIL.'
+const operatorContactNotice = 'Для связи откройте страницу контактов. Форма подготовит письмо в почтовом приложении;'
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -186,7 +186,7 @@ function Contact() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setMessage('')
-    if (!config.email) { setMessage('Форма не настроена: укажите VITE_CONTACT_EMAIL в файле .env.'); return }
+    if (!config.email) { setMessage('..//В разработке..'); return }
     const data = new FormData(event.currentTarget)
     const subject = encodeURIComponent(String(data.get('subject')))
     const body = encodeURIComponent(`Имя: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`)
